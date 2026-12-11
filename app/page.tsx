@@ -226,7 +226,7 @@ export default function HomePage() {
 
   return (
     <HeaderProvider>
-      <div className="min-h-screen bg-background-base">
+      <div className="min-h-screen velvet-page-shell">
         {/* Header/Navigation Section */}
         <HeaderDropdownWrapper />
 
@@ -260,7 +260,7 @@ export default function HomePage() {
         </div>
 
         {/* Hero Section */}
-        <section className="overflow-x-clip" id="home-hero">
+        <section className="overflow-x-clip websites-tool-hero" id="home-hero">
           <div className="pt-28 lg:pt-254 lg:-mt-100 pb-115 relative" id="hero-content">
             <HomeHeroPixi />
             <HeroFlame />
