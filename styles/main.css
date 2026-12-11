@@ -438,3 +438,40 @@ body {
 #home-hero.websites-tool-hero :is(button,a) {
   --tw-ring-color: rgba(34,211,238,.5) !important;
 }
+
+
+/* FINAL FIX: make the homepage canvas itself dark navy (not only the hero). */
+html,
+body,
+body > div,
+#__next,
+main {
+  min-height: 100%;
+  background-color: #06111f !important;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(6, 182, 212, 0.18), transparent 36%),
+    radial-gradient(ellipse at 88% 18%, rgba(14, 116, 144, 0.18), transparent 34%),
+    linear-gradient(145deg, #06111f 0%, #0a1b2e 52%, #071321 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Keep the homepage sections on the same dark canvas. */
+body main,
+body main > div,
+body main > section,
+body main section#home-hero,
+body #home-hero.websites-tool-hero {
+  background-color: transparent !important;
+}
+
+body main section#home-hero,
+body #home-hero.websites-tool-hero {
+  background-image:
+    radial-gradient(ellipse at 50% 4%, rgba(6, 182, 212, 0.22), transparent 43%),
+    radial-gradient(ellipse at 8% 45%, rgba(8, 145, 178, 0.18), transparent 36%),
+    radial-gradient(ellipse at 92% 58%, rgba(34, 211, 238, 0.12), transparent 34%),
+    linear-gradient(135deg, #06111f 0%, #0b2034 54%, #071827 100%) !important;
+}
