@@ -288,7 +288,8 @@ function AISandboxPage() {
       } catch (error) {
         console.error('[ai-sandbox] Failed to create or restore sandbox:', error);
         if (isMounted) {
-          addChatMessage('Failed to create or restore sandbox.', 'error');
+          const reason = error instanceof Error ? error.message : String(error);
+          addChatMessage(`Failed to create or restore sandbox: ${reason}`, 'error');
         }
       } finally {
         if (isMounted) {
