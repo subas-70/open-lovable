@@ -35,10 +35,8 @@ export default function HomeHero() {
         <div className="absolute top-0 left-[calc(50%-50vw)] w-screen h-1 bg-border-faint lg:hidden" />
         <div className="absolute bottom-0 left-[calc(50%-50vw)] w-screen h-1 bg-border-faint lg:hidden" />
 
-        <Connector className="-top-10 -left-[10.5px] lg:hidden" />
-        <Connector className="-top-10 -right-[10.5px] lg:hidden" />
-        <Connector className="-bottom-10 -left-[10.5px] lg:hidden" />
-        <Connector className="-bottom-10 -right-[10.5px] lg:hidden" />
+
+
 
         <HeroInput />
       </div>
