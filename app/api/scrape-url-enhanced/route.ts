@@ -27,6 +27,22 @@ export async function POST(request: NextRequest) {
       }, { status: 400 });
     }
     
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(url);
+    } catch {
+      return NextResponse.json({ success: false, error: 'Please enter a valid website URL, including https://.' }, { status: 400 });
+    }
+    if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+      return NextResponse.json({ success: false, error: 'Only http and https website URLs can be scraped.' }, { status: 400 });
+    }
+    if (/(^|\\.)yelp\\.com$/i.test(parsedUrl.hostname) && /^\\/search\\/?$/i.test(parsedUrl.pathname)) {
+      return NextResponse.json({
+        success: false,
+        error: 'Yelp search-result pages are commonly blocked from automated scraping and cannot be reliably cloned. Use the individual business’s own website URL instead.'
+      }, { status: 422 });
+    }
+
     console.log('[scrape-url-enhanced] Scraping with Firecrawl:', url);
     
     const FIRECRAWL_API_KEY = process.env.FIRECRAWL_API_KEY;
@@ -35,7 +51,7 @@ export async function POST(request: NextRequest) {
     }
     
     // Make request to Firecrawl API with maxAge for 500% faster scraping
-    const firecrawlResponse = await fetch('https://api.firecrawl.dev/v1/scrape', {
+    const firecrawlResponse = await fetch('https://api.firecrawl.dev/v2/scrape', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${FIRECRAWL_API_KEY}`,
