@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const searchResponse = await fetch('https://api.firecrawl.dev/v1/search', {
+    const searchResponse = await fetch('https://api.firecrawl.dev/v2/search', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         query: query.trim(),
         limit: 10,
-        scrapeOptions: { formats: ['markdown', 'screenshot'], onlyMainContent: true },
+        scrapeOptions: { formats: [{ type: 'markdown' }], onlyMainContent: true },
       }),
       cache: 'no-store',
     });
@@ -43,15 +43,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const results = Array.isArray(searchData.data)
-      ? searchData.data.map((result: any) => ({
+    const webResults = Array.isArray(searchData.data?.web)
+      ? searchData.data.web
+      : Array.isArray(searchData.data) ? searchData.data : [];
+    const results = webResults.map((result: any) => ({
           url: result.url,
           title: result.title || result.url,
           description: result.description || result.metadata?.description || '',
-          screenshot: result.screenshot || null,
           markdown: result.markdown || '',
-        })).filter((result: any) => typeof result.url === 'string' && result.url.length > 0)
-      : [];
+        })).filter((result: any) => typeof result.url === 'string' && result.url.length > 0);
     return NextResponse.json({ results });
   } catch (error) {
     console.error('[search] Search route error:', error);
