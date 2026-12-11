@@ -475,3 +475,111 @@ body #home-hero.websites-tool-hero {
     radial-gradient(ellipse at 92% 58%, rgba(34, 211, 238, 0.12), transparent 34%),
     linear-gradient(135deg, #06111f 0%, #0b2034 54%, #071827 100%) !important;
 }
+
+
+/* Websites Tool 44 — site-wide dark surfaces and readable typography */
+:root {
+  color-scheme: dark !important;
+  --background: 222 47% 7% !important;
+  --foreground: 210 40% 96% !important;
+  --card: 217 42% 12% !important;
+  --card-foreground: 210 40% 96% !important;
+  --popover: 217 42% 12% !important;
+  --popover-foreground: 210 40% 96% !important;
+  --primary: 188 95% 48% !important;
+  --primary-foreground: 222 47% 7% !important;
+  --secondary: 217 33% 17% !important;
+  --secondary-foreground: 210 40% 96% !important;
+  --muted: 217 33% 17% !important;
+  --muted-foreground: 215 20% 72% !important;
+  --accent: 190 80% 20% !important;
+  --accent-foreground: 190 95% 88% !important;
+  --border: 215 28% 25% !important;
+  --input: 215 28% 25% !important;
+  --ring: 188 95% 48% !important;
+}
+
+html, body, body > div, #__next, main {
+  min-height: 100%;
+  background-color: #06111f !important;
+}
+
+html, body {
+  color: #eaf2fb !important;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(6,182,212,.16), transparent 36%),
+    radial-gradient(ellipse at 88% 18%, rgba(14,116,144,.17), transparent 34%),
+    linear-gradient(145deg,#06111f 0%,#0a1b2e 52%,#071321 100%) fixed !important;
+}
+
+/* Remove light utility surfaces throughout the app, not just the hero. */
+:is(main, header, footer, section, article, aside, nav, [role="dialog"], [data-radix-popper-content-wrapper])
+:is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-slate-50, .bg-slate-100, .bg-zinc-50, .bg-neutral-50, .bg-background, .bg-card) {
+  background-color: #102238 !important;
+}
+:is(main, header, footer, section, article, aside, nav) .bg-white\/5,
+:is(main, header, footer, section, article, aside, nav) .bg-white\/10 {
+  background-color: rgba(16,34,56,.72) !important;
+}
+
+/* Clear, non-blurred text hierarchy across every page and section. */
+body, body :is(p, li, label, small, blockquote, figcaption, dd, dt) {
+  color: #d1dce8;
+}
+body :is(h1, h2, h3, h4, h5, h6, strong, b, .font-semibold, .font-bold) {
+  color: #ffffff !important;
+}
+body :is(a, a span) {
+  color: #35d6f5;
+}
+body :is(a:hover, button:hover) {
+  color: #8cecff;
+}
+body :is(input, textarea, select, [contenteditable="true"]) {
+  color: #f8fbff !important;
+  background-color: #102238 !important;
+  border-color: #38516a !important;
+  caret-color: #35d6f5;
+}
+body :is(input, textarea, select)::placeholder {
+  color: #a8b8ca !important;
+  opacity: 1;
+}
+body :is(button, [role="button"]) {
+  color: #eaf7ff;
+}
+body :is(.text-black, .text-gray-900, .text-gray-800, .text-slate-900, .text-slate-800, .text-zinc-900, .text-neutral-900) {
+  color: #f8fbff !important;
+}
+body :is(.text-gray-700, .text-gray-600, .text-slate-700, .text-slate-600, .text-zinc-700, .text-neutral-700) {
+  color: #d1dce8 !important;
+}
+body :is(.text-gray-500, .text-slate-500, .text-zinc-500, .text-neutral-500) {
+  color: #a8b8ca !important;
+}
+
+/* Disable low-contrast animated gradient text on the dark theme. */
+.animate-text-shimmer {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #eaf2fb !important;
+  color: #eaf2fb !important;
+  animation: none !important;
+}
+
+/* Shared dark surfaces for cards, panels, popovers and dialogs. */
+body :is(.rounded-lg, .rounded-xl, .rounded-2xl, [data-state="open"][role="dialog"]) {
+  border-color: rgba(148, 184, 210, .2);
+}
+.DialogContent {
+  background-color: #102238 !important;
+  color: #eaf2fb !important;
+}
+.DialogTitle, .DialogDescription {
+  color: #f8fbff !important;
+}
