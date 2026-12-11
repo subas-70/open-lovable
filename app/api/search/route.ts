@@ -51,6 +51,10 @@ export async function POST(req: NextRequest) {
           title: result.title || result.url,
           description: result.description || result.metadata?.description || '',
           markdown: result.markdown || '',
+          // Generate a visual website preview so name searches return image-backed template cards.
+          screenshot: typeof result.url === 'string'
+            ? `https://image.thum.io/get/width/1200/crop/800/noanimate/${result.url}`
+            : null,
         })).filter((result: any) => typeof result.url === 'string' && result.url.length > 0);
     return NextResponse.json({ results });
   } catch (error) {
