@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { appConfig } from '@/config/app.config';
@@ -324,7 +323,7 @@ export default function HomePage() {
                       
                       {/* Selection message */}
                       <div className="flex-1 text-body-input text-accent-black">
-                        Select which site to clone from the results below
+                        Select a website template from the photo previews below
                       </div>
                       
                       {/* Search again button */}
@@ -386,7 +385,7 @@ export default function HomePage() {
                       )}
                       <input
                         className="flex-1 bg-transparent text-body-input text-accent-black placeholder:text-black-alpha-48 focus:outline-none focus:ring-0 focus:border-transparent"
-                        placeholder="Enter URL or search term..."
+                        placeholder="Search website templates by name (e.g. restaurant, portfolio, shop)..."
                         type="text"
                         value={url}
                         disabled={isSearching}
@@ -766,7 +765,7 @@ export default function HomePage() {
                                 >
                                   <path d="M11.6667 4.79163L16.875 9.99994M16.875 9.99994L11.6667 15.2083M16.875 9.99994H3.125" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"/>
                                 </svg>
-                                <span className="px-6 relative">Instant Clone</span>
+                                <span className="px-6 relative">Use Template</span>
                               </button>
                               
                               {/* Instructions Button - Gray style */}
@@ -798,11 +797,10 @@ export default function HomePage() {
                       
                       {result.screenshot ? (
                         <div className="relative w-full h-full">
-                          <Image 
-                            src={result.screenshot} 
-                            alt={result.title}
-                            fill
-                            className="object-cover object-top"
+                          <img
+                            src={result.screenshot}
+                            alt={`${result.title} website preview`}
+                            className="absolute inset-0 h-full w-full object-cover object-top"
                             loading="lazy"
                           />
                         </div>
