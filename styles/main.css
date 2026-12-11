@@ -682,3 +682,39 @@ body #home-hero.websites-tool-hero {
     radial-gradient(rgba(190, 207, 255, 0.13) 0.7px, transparent 0.9px) !important;
   background-size: 32px 32px !important;
 }
+
+/* Homepage velvet theme: apply to the actual React page shell and hero. */
+html, body {
+  min-height: 100%;
+  background: #081735 !important;
+}
+body, .velvet-page-shell {
+  min-height: 100vh !important;
+  color: #f4f6ff !important;
+  background-color: #081735 !important;
+  background-image:
+    radial-gradient(ellipse at 16% 8%, rgba(107, 137, 224, .32), transparent 36%),
+    radial-gradient(ellipse at 84% 24%, rgba(66, 95, 185, .26), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(25, 45, 104, .48), transparent 56%),
+    repeating-linear-gradient(112deg, rgba(255,255,255,.016) 0, rgba(255,255,255,.016) 1px, transparent 1px, transparent 4px),
+    linear-gradient(135deg, #0c1d49 0%, #142b63 42%, #0b1c45 76%, #07142f 100%) !important;
+  background-attachment: fixed !important;
+}
+.velvet-page-shell > .header {
+  background: rgba(8, 23, 53, .88) !important;
+  backdrop-filter: blur(14px);
+}
+.velvet-page-shell #home-hero.websites-tool-hero,
+.velvet-page-shell #home-hero.websites-tool-hero > div {
+  background-color: transparent !important;
+}
+.velvet-page-shell #home-hero.websites-tool-hero {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(128, 154, 239, .28), transparent 48%),
+    radial-gradient(ellipse at 12% 60%, rgba(69, 100, 199, .20), transparent 42%),
+    linear-gradient(135deg, rgba(12,29,73,.88), rgba(20,43,99,.82) 52%, rgba(7,20,47,.92)) !important;
+}
+.velvet-page-shell #home-hero.websites-tool-hero::before {
+  background-image: radial-gradient(rgba(205, 217, 255, .15) .8px, transparent 1px) !important;
+  background-size: 30px 30px !important;
+}
