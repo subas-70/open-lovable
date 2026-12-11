@@ -44,6 +44,7 @@ export default function HomePage() {
   const [isValidUrl, setIsValidUrl] = useState<boolean>(false);
   const [showSearchTiles, setShowSearchTiles] = useState<boolean>(false);
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+  const [searchError, setSearchError] = useState<string | null>(null);
   const [isSearching, setIsSearching] = useState<boolean>(false);
   const [hasSearched, setHasSearched] = useState<boolean>(false);
   const [isFadingOut, setIsFadingOut] = useState<boolean>(false);
@@ -195,6 +196,8 @@ export default function HomePage() {
       return;
     }
 
+    setSearchError(null);
+    setSearchResults([]);
     setIsSearching(true);
     setShowSearchTiles(true);
     try {
@@ -204,12 +207,17 @@ export default function HomePage() {
         body: JSON.stringify({ query: searchQuery }),
       });
 
-      if (response.ok) {
-        const data = await response.json();
-        setSearchResults(data.results || []);
-        setShowSearchTiles(true);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || 'Search failed (HTTP ' + response.status + ').');
       }
+      const results = Array.isArray(data.results) ? data.results : [];
+      setSearchResults(results);
+      if (results.length === 0) setSearchError('No results found. Try a different search phrase.');
+      setShowSearchTiles(true);
     } catch (error) {
+      const message = error instanceof Error ? error.message : 'Search failed. Please try again.';
+      setSearchError(message);
       console.error('Search error:', error);
     } finally {
       setIsSearching(false);
@@ -606,6 +614,10 @@ export default function HomePage() {
                     </div>
                   ))}
                 </div>
+              </div>
+            ) : searchError ? (
+              <div className="relative z-10 flex min-h-[180px] items-center justify-center px-6 text-center">
+                <p className="max-w-xl text-sm font-medium text-red-600">{searchError}</p>
               </div>
             ) : searchResults.length > 0 ? (
               // Actual results
