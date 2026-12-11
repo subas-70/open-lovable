@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
       return NextResponse.json({ success: false, error: 'Only http and https website URLs can be scraped.' }, { status: 400 });
     }
-    if (/(^|\\.)yelp\\.com$/i.test(parsedUrl.hostname) && /^\\/search\\/?$/i.test(parsedUrl.pathname)) {
+    if (/(^|\.)yelp\.com$/i.test(parsedUrl.hostname) && /^\/search\/?$/i.test(parsedUrl.pathname)) {
       return NextResponse.json({
         success: false,
         error: 'Yelp search-result pages are commonly blocked from automated scraping and cannot be reliably cloned. Open the business listing and use that business’s own website URL instead.'
