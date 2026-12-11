@@ -633,3 +633,52 @@ body #home-hero.websites-tool-hero {
     radial-gradient(ellipse at 8% 45%, rgba(24, 94, 160, 0.20), transparent 38%),
     linear-gradient(135deg, #0b1f3a 0%, #123456 54%, #0a1b33 100%) !important;
 }
+
+/* Websites Tool 44 — royal blue velvet background */
+html,
+body,
+body > div,
+#__next,
+main {
+  min-height: 100%;
+  background-color: #081a3d !important;
+}
+
+html,
+body {
+  color: #f1f5ff !important;
+}
+
+body {
+  background-color: #081a3d !important;
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(89, 124, 220, 0.30) 0%, transparent 38%),
+    radial-gradient(ellipse at 82% 26%, rgba(48, 83, 171, 0.24) 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 100%, rgba(22, 44, 105, 0.42) 0%, transparent 58%),
+    repeating-linear-gradient(112deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 4px),
+    linear-gradient(135deg, #0b1e4a 0%, #10275b 38%, #0b1c46 72%, #071632 100%) !important;
+  background-attachment: fixed !important;
+}
+
+body main,
+body main > div,
+body main > section,
+body main section#home-hero,
+body #home-hero.websites-tool-hero {
+  background-color: transparent !important;
+}
+
+body main section#home-hero,
+body #home-hero.websites-tool-hero {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(105, 139, 232, 0.26), transparent 48%),
+    radial-gradient(ellipse at 8% 60%, rgba(53, 91, 190, 0.18), transparent 42%),
+    linear-gradient(135deg, rgba(11,30,74,0.94) 0%, rgba(16,39,91,0.92) 52%, rgba(7,22,50,0.96) 100%) !important;
+  color: #f1f5ff !important;
+}
+
+#home-hero.websites-tool-hero::before {
+  background-image:
+    radial-gradient(rgba(190, 207, 255, 0.13) 0.7px, transparent 0.9px) !important;
+  background-size: 32px 32px !important;
+}
