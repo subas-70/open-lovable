@@ -26,8 +26,8 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Open Lovable v3",
-  description: "Re-imagine any website in seconds with AI-powered website builder.",
+  title: "websites_tool_44 — AI Website Builder",
+  description: "Build, clone, edit, preview, and export websites with websites_tool_44 AI.",
 };
 
 export default function RootLayout({
