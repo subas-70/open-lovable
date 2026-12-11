@@ -388,3 +388,53 @@ body {
 #home-hero.websites-tool-hero button {
   border-color: rgba(34, 211, 238, 0.35);
 }
+
+/* Websites Tool 44 — enforce dark navy + cyan across homepage */
+:root {
+  color-scheme: dark !important;
+  --background: 222 47% 7% !important;
+  --foreground: 210 40% 96% !important;
+  --card: 222 42% 10% !important;
+  --card-foreground: 210 40% 96% !important;
+  --popover: 222 42% 10% !important;
+  --popover-foreground: 210 40% 96% !important;
+  --primary: 188 95% 48% !important;
+  --primary-foreground: 222 47% 7% !important;
+  --secondary: 217 33% 17% !important;
+  --secondary-foreground: 210 40% 96% !important;
+  --muted: 217 33% 17% !important;
+  --muted-foreground: 215 20% 68% !important;
+  --accent: 190 80% 20% !important;
+  --accent-foreground: 190 95% 85% !important;
+  --border: 217 30% 22% !important;
+  --input: 217 30% 22% !important;
+  --ring: 188 95% 48% !important;
+}
+html, body {
+  min-height: 100% !important;
+  background: #071321 !important;
+  color: #e7f5ff !important;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(6,182,212,.20), transparent 36%),
+    radial-gradient(ellipse at 88% 18%, rgba(14,116,144,.20), transparent 34%),
+    linear-gradient(145deg,#06111f 0%,#0a1b2e 52%,#071321 100%) fixed !important;
+}
+#home-hero.websites-tool-hero {
+  background:
+    radial-gradient(ellipse at 50% 4%,rgba(6,182,212,.22),transparent 43%),
+    radial-gradient(ellipse at 8% 45%,rgba(8,145,178,.18),transparent 36%),
+    radial-gradient(ellipse at 92% 58%,rgba(34,211,238,.12),transparent 34%),
+    linear-gradient(135deg,#071321 0%,#0b2034 54%,#071827 100%) !important;
+  color: #e7f5ff !important;
+}
+#home-hero.websites-tool-hero::before {
+  background-image: radial-gradient(rgba(34,211,238,.24) 1px,transparent 1px) !important;
+}
+#home-hero.websites-tool-hero :is(h1,h2,h3,p,span) {
+  color: #e7f5ff !important;
+}
+#home-hero.websites-tool-hero :is(button,a) {
+  --tw-ring-color: rgba(34,211,238,.5) !important;
+}
