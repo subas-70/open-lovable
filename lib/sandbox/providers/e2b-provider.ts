@@ -53,11 +53,28 @@ export class E2BProvider extends SandboxProvider {
         });
       } catch (createError: any) {
         const status = createError?.status ?? createError?.statusCode ?? createError?.response?.status;
-        const code = createError?.code ?? createError?.error?.code;
-        const detail = createError?.message || 'Unknown E2B API error';
+        const code =
+          createError?.error_code ??
+          createError?.code ??
+          createError?.error?.error_code ??
+          createError?.error?.code ??
+          createError?.response?.data?.error_code;
+        const responseMessage =
+          createError?.response?.data?.message ??
+          createError?.response?.data?.error?.message ??
+          createError?.error?.message ??
+          createError?.body?.message;
+        const detail = responseMessage || createError?.message || 'Unknown E2B API error';
         if (status === 403 || status === '403') {
+          const diagnostic = code ? ' E2B error code: ' + code + '.' : '';
+          console.error('[E2BProvider] Sandbox creation forbidden:', {
+            status,
+            code: code || null,
+            message: detail
+          });
           throw new Error(
-            'E2B rejected sandbox creation (HTTP 403). The app reached E2B, but this API key/account is not authorized to create a sandbox, or the account has hit a policy/quota restriction. In Vercel, verify E2B_API_KEY is set for the Production environment and redeploy. If it is correct, check E2B account permissions/limits. No API key was logged. Original error: ' + detail
+            'E2B rejected sandbox creation (HTTP 403).' + diagnostic +
+            ' Verify the E2B_API_KEY belongs to the correct E2B team/project and is set for Vercel Production, then redeploy. If the key is correct, check the E2B dashboard for account access, project restrictions, or usage limits. No API key was logged. Original error: ' + detail
           );
         }
         throw new Error('E2B sandbox creation failed' + (status ? ' (HTTP ' + status + ')' : '') + (code ? ' [' + code + ']' : '') + ': ' + detail);
