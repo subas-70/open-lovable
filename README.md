@@ -1,67 +1,95 @@
-# Open Lovable
+# websites_tool_44
 
-Chat with AI to build React apps instantly. An example app made by the [Firecrawl](https://firecrawl.dev/?ref=open-lovable-github) team. For a complete cloud solution, check out [Lovable.dev](https://lovable.dev/) ❤️.
+An AI-powered website builder based on the Open Lovable codebase. Create React websites from natural-language prompts, recreate existing websites from URLs, iterate through AI chat, inspect and edit project files, preview the running app, and export your project.
 
-<img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZtaHFleGRsMTNlaWNydGdianI4NGQ4dHhyZjB0d2VkcjRyeXBucCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ZFVLWMa6dVskQX0qu1/giphy.gif" alt="Open Lovable Demo" width="100%"/>
+## Core capabilities
+
+- Generate React websites from prompts
+- Recreate and re-imagine websites from URLs using Firecrawl
+- Chat-driven code edits and iterative generation
+- Live sandbox preview with Vite error monitoring
+- File explorer and code editing
+- Selectable AI models and configurable providers
+- Brand-style extraction and design direction
+- Package installation in the sandbox
+- Download project source as a ZIP
+
+## Requirements
+
+- Node.js 20+
+- A Firecrawl API key
+- At least one supported AI provider key (AI Gateway, Anthropic, OpenAI, Gemini, or Groq)
+- A sandbox provider: Vercel Sandbox (default) or E2B
 
 ## Setup
 
-1. **Clone & Install**
+1. Install dependencies:
+
 ```bash
-git clone https://github.com/firecrawl/open-lovable.git
-cd open-lovable
-pnpm install  # or npm install / yarn install
+npm install
 ```
 
-2. **Add `.env.local`**
+2. Create `.env.local` and configure the services you intend to use. Start from `.env.example`.
+
+Required for website scraping:
 
 ```env
-# =================================================================
-# REQUIRED
-# =================================================================
-FIRECRAWL_API_KEY=your_firecrawl_api_key    # https://firecrawl.dev
-
-# =================================================================
-# AI PROVIDER - Choose your LLM
-# =================================================================
-GEMINI_API_KEY=your_gemini_api_key        # https://aistudio.google.com/app/apikey
-ANTHROPIC_API_KEY=your_anthropic_api_key  # https://console.anthropic.com
-OPENAI_API_KEY=your_openai_api_key        # https://platform.openai.com
-GROQ_API_KEY=your_groq_api_key            # https://console.groq.com
-
-# =================================================================
-# FAST APPLY (Optional - for faster edits)
-# =================================================================
-MORPH_API_KEY=your_morphllm_api_key    # https://morphllm.com/dashboard
-
-# =================================================================
-# SANDBOX PROVIDER - Choose ONE: Vercel (default) or E2B
-# =================================================================
-SANDBOX_PROVIDER=vercel  # or 'e2b'
-
-# Option 1: Vercel Sandbox (default)
-# Choose one authentication method:
-
-# Method A: OIDC Token (recommended for development)
-# Run `vercel link` then `vercel env pull` to get VERCEL_OIDC_TOKEN automatically
-VERCEL_OIDC_TOKEN=auto_generated_by_vercel_env_pull
-
-# Method B: Personal Access Token (for production or when OIDC unavailable)
-# VERCEL_TEAM_ID=team_xxxxxxxxx      # Your Vercel team ID 
-# VERCEL_PROJECT_ID=prj_xxxxxxxxx    # Your Vercel project ID
-# VERCEL_TOKEN=vercel_xxxxxxxxxxxx   # Personal access token from Vercel dashboard
-
-# Option 2: E2B Sandbox
-# E2B_API_KEY=your_e2b_api_key      # https://e2b.dev
+FIRECRAWL_API_KEY=your_firecrawl_api_key
 ```
 
-3. **Run**
+Configure at least one AI provider. The preferred shared option is:
+
+```env
+AI_GATEWAY_API_KEY=your_ai_gateway_api_key
+```
+
+Or configure one or more individual providers:
+
+```env
+ANTHROPIC_API_KEY=your_anthropic_api_key
+OPENAI_API_KEY=your_openai_api_key
+GEMINI_API_KEY=your_gemini_api_key
+GROQ_API_KEY=your_groq_api_key
+```
+
+For Vercel Sandbox, configure Vercel authentication (OIDC or token credentials) and keep:
+
+```env
+SANDBOX_PROVIDER=vercel
+```
+
+For E2B instead:
+
+```env
+SANDBOX_PROVIDER=e2b
+E2B_API_KEY=your_e2b_api_key
+```
+
+Optional fast code application:
+
+```env
+MORPH_API_KEY=your_morph_api_key
+```
+
+3. Start the development server:
+
 ```bash
-pnpm dev  # or npm run dev / yarn dev
+npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:3000](http://localhost:3000).
+
+## Build
+
+```bash
+npm run build
+npm run start
+```
+
+## Important
+
+The UI and application code are provided in this repository, but live AI generation, website scraping, and sandbox previews require valid credentials for the corresponding external services. Never commit API keys or `.env.local`.
 
 ## License
 
-MIT
+This project retains the upstream MIT license. See [LICENSE](./LICENSE).
