@@ -583,3 +583,20 @@ body :is(.rounded-lg, .rounded-xl, .rounded-2xl, [data-state="open"][role="dialo
 .DialogTitle, .DialogDescription {
   color: #f8fbff !important;
 }
+
+
+/* Keep blue/purple utility text vivid and readable on the dark canvas. */
+body [class*="text-blue-"],
+body [class*="text-indigo-"],
+body [class*="text-violet-"],
+body [class*="text-cyan-"],
+body [class*="text-sky-"] {
+  color: #55def7 !important;
+}
+body [class*="bg-white"],
+body [class*="bg-gray-50"],
+body [class*="bg-slate-50"],
+body [class*="bg-zinc-50"],
+body [class*="bg-neutral-50"] {
+  background-color: #102238 !important;
+}
