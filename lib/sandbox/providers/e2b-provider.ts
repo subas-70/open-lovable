@@ -41,10 +41,27 @@ export class E2BProvider extends SandboxProvider {
       this.existingFiles.clear();
 
       // Create base sandbox
-      this.sandbox = await Sandbox.create({ 
-        apiKey: this.config.e2b?.apiKey || process.env.E2B_API_KEY,
-        timeoutMs: this.config.e2b?.timeoutMs || appConfig.e2b.timeoutMs
-      });
+      const apiKey = this.config.e2b?.apiKey || process.env.E2B_API_KEY;
+      if (!apiKey) {
+        throw new Error('E2B_API_KEY is missing. Add it to the Vercel environment variables for the active deployment and redeploy.');
+      }
+
+      try {
+        this.sandbox = await Sandbox.create({
+          apiKey,
+          timeoutMs: this.config.e2b?.timeoutMs || appConfig.e2b.timeoutMs
+        });
+      } catch (createError: any) {
+        const status = createError?.status ?? createError?.statusCode ?? createError?.response?.status;
+        const code = createError?.code ?? createError?.error?.code;
+        const detail = createError?.message || 'Unknown E2B API error';
+        if (status === 403 || status === '403') {
+          throw new Error(
+            'E2B rejected sandbox creation (HTTP 403). The app reached E2B, but this API key/account is not authorized to create a sandbox, or the account has hit a policy/quota restriction. In Vercel, verify E2B_API_KEY is set for the Production environment and redeploy. If it is correct, check E2B account permissions/limits. No API key was logged. Original error: ' + detail
+          );
+        }
+        throw new Error('E2B sandbox creation failed' + (status ? ' (HTTP ' + status + ')' : '') + (code ? ' [' + code + ']' : '') + ': ' + detail);
+      }
       
       const sandboxId = (this.sandbox as any).sandboxId || Date.now().toString();
       const host = (this.sandbox as any).getHost(appConfig.e2b.vitePort);
